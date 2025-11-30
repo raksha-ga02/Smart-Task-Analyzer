@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Icons & fonts -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons+Outlined" rel="stylesheet">
+</head>
+
+<body class="theme-default">
+<!-- Top Navigation Bar -->
+<header class="top-bar">
+    <div class="brand">
+        <span class="material-icons">task_alt</span>
+        Smart Task Analyzer
+    </div>
+
+    <div class="top-bar-controls">
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggle" class="icon-btn" title="Toggle dark mode">
+            <span class="material-icons">dark_mode</span>
+        </button>
+
+        <!-- Color Theme Switcher -->
+        <select id="colorTheme" class="theme-select" title="Color theme">
+            <option value="theme-default">Default</option>
+            <option value="theme-ocean">Ocean</option>
+            <option value="theme-sunset">Sunset</option>
+            <option value="theme-forest">Forest</option>
+        </select>
+
+        <!-- Mobile Menu Button -->
+        <button id="menuToggle" class="icon-btn mobile-only" title="Menu">
+            <span class="material-icons">menu</span>
+        </button>
+    </div>
+</header>
+
+<!-- Slide-in Side Menu -->
+<nav id="sideMenu" class="side-menu">
+    <button id="menuClose" class="icon-btn close-btn" title="Close">
+        <span class="material-icons">close</span>
+    </button>
+    <a href="#formSection">Add Task</a>
+    <a href="#resultsSection">Results</a>
+    <a href="#matrixSection">Eisenhower Matrix</a>
+    <a href="#depSection">Dependency Graph</a>
+    <a href="#bulkSection">Bulk Input</a>
+</nav>
+
+<main class="container">
+
+    <!-- Task Form & Strategy -->
+    <section id="formSection" class="reveal-on-scroll">
+        <h1>Smart Task Analyzer</h1>
+
+        <!-- Strategy Selector -->
+        <label>Choose Strategy:</label>
+        <select id="strategy">
+            <option value="smart_balance">Smart Balance</option>
+            <option value="fastest_wins">Fastest Wins (Low Effort)</option>
+            <option value="high_impact">High Impact</option>
+            <option value="deadline_driven">Deadline Driven</option>
+        </select>
+
+        <!-- Task Input Form -->
+        <h2>Add Task</h2>
+
+        <div class="input-box">
+            <label>Title</label>
+            <input id="title" type="text" placeholder="Enter task title" required>
+
+            <label>Due Date</label>
+            <input id="due_date" type="date" required>
+
+            <label>Estimated Hours</label>
+            <input id="hours" type="number" min="1" placeholder="e.g., 3" required>
+
+            <label>Importance (1-10)</label>
+            <input id="importance" type="number" min="1" max="10" required>
+
+            <label>Dependencies (comma separated IDs)</label>
+            <input id="dependencies" type="text" placeholder="e.g., 1,2,4">
+
+            <button onclick="addTask()" class="btn-add">➕ Add Task</button>
+        </div>
+
+        <button onclick="analyzeTasks()">Analyze Tasks</button>
+    </section>
+
+    <!-- Results -->
+    <section id="resultsSection" class="reveal-on-scroll">
+        <h2>Results</h2>
+        <div id="results"></div>
+    </section>
+
+    <!-- Eisenhower Matrix -->
+    <section id="matrixSection" class="reveal-on-scroll">
+        <h2>Eisenhower Matrix</h2>
+        <div class="eisenhower-grid">
+
+            <div class="quadrant q1-box">
+                <h3>
+                    <span class="material-icons-outlined">notifications_active</span>
+                    Do First
+                </h3>
+                <p class="desc">Important & Urgent tasks. Do them today.</p>
+                <div id="q1_tasks" class="task-list"></div>
+            </div>
+
+            <div class="quadrant q2-box">
+                <h3><span class="material-icons">event</span> Schedule</h3>
+                <p class="desc">Important but less urgent. Plan for later.</p>
+                <div id="q2_tasks" class="task-list"></div>
+            </div>
+
+            <div class="quadrant q3-box">
+                <h3><span class="material-icons">groups</span> Delegate</h3>
+                <p class="desc">Urgent but not important. Delegate whenever possible.</p>
+                <div id="q3_tasks" class="task-list"></div>
+            </div>
+
+            <div class="quadrant q4-box">
+                <h3><span class="material-icons">block</span> Don't Do</h3>
+                <p class="desc">Neither urgent nor important — avoid doing these.</p>
+                <div id="q4_tasks" class="task-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dependency Graph -->
+    <section id="depSection" class="reveal-on-scroll">
+        <h3>Dependency Graph</h3>
+        <div id="dep_graph" style="margin-top: 20px;"></div>
+    </section>
+
+    <!-- Bulk Input -->
+    <section id="bulkSection" class="reveal-on-scroll">
+        <h3>Bulk Input (Paste JSON)</h3>
+        <textarea id="bulk_json" placeholder='[{"title":"Task A", "due_date":"2025-12-01"}]'></textarea>
+        <button onclick="addBulkTasks()" class="btn-blue">📥 Import Tasks</button>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

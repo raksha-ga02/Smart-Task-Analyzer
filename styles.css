@@ -1,0 +1,450 @@
+/* ---------- GLOBAL THEME VARIABLES (used by themes & dark mode) ---------- */
+
+:root {
+    --bg-color: #f5f7fb;
+    --text-color: #333;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --accent-color: #4a90e2;
+    --border-soft: #ddd;
+}
+
+/* ---------- GLOBAL UI ---------- */
+
+body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-color);
+    padding: 20px;
+    color: var(--text-color);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 80px auto 40px;
+}
+
+/* Top bar */
+
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    padding: 0 16px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.brand .material-icons {
+    color: var(--accent-color);
+}
+
+.top-bar-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    padding: 6px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.icon-btn .material-icons {
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+.icon-btn:hover {
+    background: rgba(0,0,0,0.05);
+    transform: scale(1.05);
+}
+
+.theme-select {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-soft);
+    font-size: 13px;
+}
+
+/* Side Menu */
+
+.side-menu {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    bottom: 0;
+    width: 230px;
+    background: var(--card-bg);
+    box-shadow: 2px 0 15px rgba(0,0,0,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 998;
+    padding: 16px;
+}
+
+.side-menu.open {
+    transform: translateX(0);
+}
+
+.side-menu a {
+    display: block;
+    padding: 8px 0;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.side-menu a:hover {
+    color: var(--accent-color);
+}
+
+.side-menu .close-btn {
+    margin-left: auto;
+    margin-bottom: 10px;
+}
+
+/* Headings */
+
+h1, h2 {
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+}
+
+input:focus, select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 4px rgba(74,144,226,0.4);
+    outline: none;
+}
+
+/* ---------- FORM BUTTON ---------- */
+
+button {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent-color), #007bff);
+    border: none;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    margin-bottom: 15px;
+}
+
+button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- RESULT CARDS ---------- */
+
+.result-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(6px);
+    padding: 18px;
+    border-radius: 14px;
+    margin-top: 15px;
+    border-left: 5px solid;
+    animation: fadeInUp 0.4s ease;
+}
+
+.high { border-color: #d62828; }
+.medium { border-color: #f1c40f; }
+.low { border-color: #2ecc71; }
+
+.result-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 20px;
+}
+
+.result-card h3 .material-icons {
+    font-size: 22px;
+    color: var(--accent-color);
+}
+
+.explanation-box {
+    font-size: 13px;
+    background: #eef5ff;
+    padding: 8px;
+    border-radius: 8px;
+    margin: 8px 0;
+    color: #3461aa;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.exp-icon {
+    margin-top: 2px;
+}
+
+/* ---------- DEPENDENCY GRAPH ---------- */
+
+#graph, #dep_graph {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+    min-height: 120px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.ascii-graph {
+    background: #f7f7f7;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 18px;
+    white-space: pre;
+    max-width: 100%;
+    overflow-x: auto;
+    border-left: 4px solid #2e86de;
+}
+
+/* ---------- EISENHOWER MATRIX (Premium Version) ---------- */
+
+.eisenhower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.quadrant {
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    color: white;
+    animation: fadeScale 0.4s ease;
+}
+
+.quadrant h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.quadrant .desc {
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+.q1-box { background: #7bc043; }
+.q2-box { background: #4a90e2; }
+.q3-box { background: #f6a623; }
+.q4-box { background: #d0021b; }
+
+.task-list p {
+    background: rgba(255,255,255,0.22);
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin: 5px 0;
+    font-size: 14px;
+    backdrop-filter: blur(3px);
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes fadeScale {
+    0% {opacity: 0; transform: scale(0.95);}
+    100% {opacity: 1; transform: scale(1);}
+}
+
+@keyframes fadeInUp {
+    0% {opacity: 0; transform: translateY(10px);}
+    100% {opacity: 1; transform: translateY(0);}
+}
+
+/* Scroll reveal */
+
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Colored Task Cards (for future use) */
+
+.task-high {
+    border-left: 6px solid #d62828;
+    background: #ffe5e5;
+}
+
+.task-medium {
+    border-left: 6px solid #f77f00;
+    background: #fff3e0;
+}
+
+.task-low {
+    border-left: 6px solid #2a9d8f;
+    background: #e0f7f4;
+}
+
+.task-card {
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    transition: 0.3s ease;
+}
+
+.task-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.18);
+}
+
+/* ---------- DARK MODE ---------- */
+
+body.dark-mode {
+    --bg-color: #0f172a;
+    --text-color: #e5e7eb;
+    --card-bg: #111827;
+    --border-soft: #374151;
+}
+
+body.dark-mode .ascii-graph {
+    background: #020617;
+    border-left-color: #38bdf8;
+}
+
+body.dark-mode .explanation-box {
+    background: #0b1220;
+    color: #bfdbfe;
+}
+
+/* ---------- COLOR THEMES ---------- */
+
+body.theme-default {
+    --accent-color: #4a90e2;
+}
+
+body.theme-ocean {
+    --accent-color: #0ea5e9;
+}
+
+body.theme-sunset {
+    --accent-color: #f97316;
+}
+
+body.theme-forest {
+    --accent-color: #22c55e;
+}
+
+/* ---------- RESPONSIVE SECTION ---------- */
+
+.mobile-only {
+    display: none;
+}
+
+/* Tablet & up */
+@media (max-width: 900px) {
+    .container {
+        margin-top: 70px;
+    }
+
+    .eisenhower-grid {
+        grid-template-columns: 1fr; /* stack */
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    h1, h2 {
+        font-size: 22px;
+    }
+
+    input, select, button {
+        font-size: 15px;
+        padding: 10px;
+    }
+
+    .result-card {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .result-card h3 {
+        font-size: 18px;
+    }
+
+    .mobile-only {
+        display: inline-flex;
+    }
+
+    .theme-select {
+        display: none; /* hide theme dropdown on very small screens if needed */
+    }
+}
+
+
+.feedback-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.feedback-btn {
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-weight: 600;
+}
+
+.feedback-btn.good {
+    background: #22c55e; /* green */
+}
+
+.feedback-btn.bad {
+    background: #ef4444; /* red */
+}
